@@ -44,14 +44,25 @@ The full rules are in Asim's repo: `D:\Masters\RPTU\Studies\Sem 3\Project\Asim\r
 - The `.gitignore` blocks `*.csv`. Add data files with `git add -f <file>`, then push normally. Never use `git push --force`.
 - `origin` = our fork (ParthSalat47). `upstream` = Aditya's repo (adi2197/rptu-csml-2026_Famine_Prediction).
 
+## Price features (build_price_features.py → price_features_CM.csv)
+
+What it does:
+1. Uses only the prices that were actually collected.
+2. Drops recording errors.
+3. Compares each market with its own earlier prices.
+4. Takes each region's median change.
+5. Builds the cutoff in, so each row uses only prices up to its own month.
+
 ## Progress log
 
 - **Before 23 Dec:** initial EDA and data cleaning for Cameroon (commit 953a0d4).
 - **23 Dec:** pushed `tasks_CM.csv` and `truth_train_CM.csv` (ba72cd1).
 - **24 Dec:** pushed the World Bank RTFP dataset (3bb9c0c).
+- **25 Dec:** created and pushed these project notes (84c8167).
+- **25 Dec:** ran `build_price_features.py` and pushed it with `price_features_CM.csv`.
 
 ## Next steps / open questions
 
-- [ ] Build model features from prices (lagged, as of each forecast_date)
+- [x] Build model features from prices (lagged, as of each forecast_date)
 - [ ] Reproduce the persistence and climatology baselines for Cameroon
 - [ ] Train a model on data up to 31 Dec 2024 only
