@@ -53,6 +53,12 @@ What it does:
 4. Takes each region's median change.
 5. Builds the cutoff in, so each row uses only prices up to its own month.
 
+Why use a basket (of food items) instead of one column per item:
+
+1. Fewer features: two columns instead of a dozen, which matters with only about 1,440 labelled area-rounds.
+2. Less noise: one market's odd price for one item barely moves the average.
+3. Fewer gaps: if an item wasn't recorded that month, the basket uses the items that were. That's why maize can be patchy and the basket still has no empty rows. Regions with no market data that month are also filled with the national value: about 40–47% of basket rows (385 of 1,050 rows have `n_markets = 0`). The `_from_national` columns flag these rows, so the model can use them as features, or we can drop regions with very few markets.
+
 ## Progress log
 
 - **Before 23 Dec:** initial EDA and data cleaning for Cameroon (commit 953a0d4).
