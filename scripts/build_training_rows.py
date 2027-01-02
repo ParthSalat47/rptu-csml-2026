@@ -38,7 +38,7 @@ Features (all as of the forecast date)
                              are published, and the share of them in Phase 2 and in 3+
   ml2_phase                  FEWS NET's own ML2 projection for the target month, where
                              one was published. A model that uses it must say
-                             uses_fewsnet_projections: true in model.yaml.
+                             uses_fewsnet_projections: yes in model.yaml.
   target_season, lead_months, region
   basket_change_3m, basket_change_12m, rice_change_12m and their _from_national flags:
                              the region's food price changes up to the month before
@@ -46,10 +46,10 @@ Features (all as of the forecast date)
                              _vs_national columns are the same changes minus the
                              national change
 
-Test rows also use FEWS NET phases published after October 2024, from
-fewsnet_cs_recent_CM.csv (in the repo root or ASIM_DATA), which our teammates are making
-in Task 1. Rule 2 allows this for inputs; training never uses it. Until the file is
-there, the 2026 test rows only know October 2024, so rebuild them when it arrives.
+Test rows also use the FEWS NET phases published after October 2024 (Oct 2025, Feb 2026
+and Jun 2026), from ASIM_DATA/fewsnet_cs_recent_CM.csv, which our teammates made in Task 1.
+Rule 2 allows this for inputs; training never uses them. Without that file, the 2026 test
+rows would only know October 2024, and the script says so.
 
 Run:  py scripts/build_training_rows.py   (after scripts/build_price_features.py)
 """

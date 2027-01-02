@@ -20,15 +20,15 @@ relative to the national change. We chose it on the 2021-24 backtest: it was the
 model in 2021-22, and it uses our price data (history + ML2 was best in 2023-24). To
 switch, set MODEL to another name from VARIANTS in logistic_model.py.
 
-Provisional until Task 1 (the teammates' task) is in
-Without fewsnet_cs_recent_CM.csv, the newest phase every test row knows is Oct 2024: up
-to 24 months before the target, while training rows go up to 16. The model caps such
-values at the training range, so it treats them as 16 months old. When the file arrives,
-rerun build_training_rows.py, then this script. The script says so when it runs.
+The newest FEWS NET phases
+The test rows know the phases of Oct 2025, Feb 2026 and Jun 2026 from
+fewsnet_cs_recent_CM.csv (Task 1, the teammates' task). They are inputs only; training
+stops at Oct 2024. If the test rows were built without that file, the script calls the
+forecasts provisional.
 
 Output: submissions/3B-prices/forecasts.csv. Asim's README asks each group for a folder
         submissions/<team>/ with forecasts.csv and model.yaml; 3B-prices follows
-        Group 3A's 3A-climate.
+        Group 3A's 3A-climate. model.yaml is written by hand: update it if MODEL changes.
 Run:    py scripts/make_forecasts.py   (after scripts/build_training_rows.py; takes a few seconds)
 """
 

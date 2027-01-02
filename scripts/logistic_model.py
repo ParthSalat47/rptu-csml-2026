@@ -29,7 +29,7 @@ Model inputs (model_inputs below), all as of the forecast date
   - with prices: basket_change_3m, basket_change_12m and rice_change_12m, either as they
     are or relative to the national change (their _vs_national columns)
   - with ML2: FEWS NET's ML2 phase for the target month
-Left out: hist_rounds (it mostly says how late the row is: at most 12 in training but 15
+Left out: hist_rounds (it mostly says how late the row is: at most 12 in training but 18
 in the test rows), lead_months (the inputs above already say how fresh the information
 is) and the _from_national flags.
 
@@ -43,9 +43,9 @@ yes/no input "unknown", with the phase inputs all at 0, so it learns separate we
 Values outside the training range
 A linear model extrapolates without limit, so every number is capped at the smallest and
 largest value in the rows the model was trained on. This matters for the 2026 rice drop
-in Southwest and North (-0.74, when training never goes below -0.15; Task 2b, the
-teammates' task, checks whether it's real) and for test rows that only know Oct 2024
-(the newest phase is up to 24 months old; training goes up to 16). Phases above 3 would
+in Southwest (down to -0.74) and North (-0.35), when training never goes below -0.15. In
+Southwest and Northwest the market survey changed in February 2026, so prices before and
+after can't really be compared there (Task 2b, the teammates' task). Phases above 3 would
 count as 3: Cameroon's training rows have none.
 
 Four variants, to see what each data source adds:

@@ -1,0 +1,12 @@
+team: 3B-prices
+data_sources: World Bank RTFP market food prices, FEWS NET current-situation phases, FEWS NET ML2 projections
+method: multinomial logistic regression on past FEWS NET phases, the ML2 projection, season, region and regional food price changes compared with the national change
+uses_fewsnet_projections: yes
+notes: >-
+  Covers Cameroon only (1,536 tasks).
+  Trained on the rounds from June 2020 to October 2024 and chosen in a backtest on the 2021-2024 rounds.
+  FEWS NET phases after October 2024 are used only as inputs.
+  To imitate the gap in FEWS NET's publications (November 2024 to September 2025), each training forecast is repeated four times, each time hiding the months that the gap hides for one of the four target months.
+  We use only prices that were collected in the markets, not the World Bank's estimates. They come from the file of 14 December 2026, so they may include corrections made after a forecast date.
+  In six markets in Southwest and Northwest, the price survey changed in February 2026 (from 20-28 products to at most 9), so price changes across that month are unreliable there. This mainly affects our October 2026 forecasts.
+  Phases 4 and 5 always get the minimum probability of 0.001, because they never occur in Cameroon's training data.
